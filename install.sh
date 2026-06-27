@@ -10,6 +10,15 @@ cd "$SCRIPT_DIR"
 echo "[*] Digital Forensics Lab — Installing dependencies"
 echo ""
 
+# Detect WSL — redirect to PowerShell script
+if grep -qi microsoft /proc/version 2>/dev/null; then
+    echo "[*] WSL detected — use install.ps1 for native Windows tools or continue with Linux tools inside WSL."
+    echo "    To install Windows-native tools, open PowerShell as Admin and run:"
+    echo "    powershell.exe -ExecutionPolicy Bypass -File \"$(wslpath -w "$SCRIPT_DIR" 2>/dev/null || echo "$SCRIPT_DIR")\\install.ps1\""
+    echo ""
+    echo "    Continuing with Linux install for WSL environment..."
+fi
+
 detect_pkg_manager() {
     if command -v pacman &>/dev/null; then
         echo "pacman"
