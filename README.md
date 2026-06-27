@@ -15,11 +15,14 @@
 
 ```bash
 # Clone the repo
-git clone <repo-url>
+git clone https://github.com/Saransh0503/digital-forensics-lab
 cd digital-forensics-lab
 
-# No dependencies to install — everything uses built-in Linux tools
-# Just follow the README in each lab directory
+# Install dependencies
+# Linux:  ./install.sh
+# Windows: install.ps1 (run as Admin — uses winget/choco)
+
+# Then start investigating — each lab directory has its own artifacts
 ```
 
 Each lab directory contains the artifacts needed for investigation. Open the README for step-by-step instructions.
